@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}
+Animus - Animal Intelligence System
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="hero-card">
+
+        <div class="logo">
+
+            🐾
+
+        </div>
+
+        <h1>
+
+            Animus
+
+        </h1>
+
+        <h2>
+
+            Animal Intelligence System
+
+        </h2>
+
+        <p class="tagline">
+
+            AI-powered Retrieval Augmented Generation for scientific
+            animal knowledge.
+
+        </p>
+
+        <form id="animalForm">
+
+            <div class="form-group">
+
+                <label for="animal">
+
+                    Animal Name
+
+                </label>
+
+                <input
+                    type="text"
+                    id="animal"
+                    placeholder="Lion"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="question">
+
+                    Your Question
+
+                </label>
+
+                <textarea
+                    id="question"
+                    rows="6"
+                    placeholder="How do lions communicate with each other?"
+                    required></textarea>
+
+            </div>
+
+            <button
+                type="submit"
+                id="submitButton">
+
+                🔍 Ask Animus
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Loading -->
+
+<div
+    id="loading"
+    class="loading-card hidden">
+
+    <div class="loader"></div>
+
+    <h3>
+
+        Searching Animal Diversity Web...
+
+    </h3>
+
+    <p>
+
+        Retrieving scientific information and generating response...
+
+    </p>
+
+</div>
+
+<!-- Response -->
+
+<div
+    id="responseCard"
+    class="response-card hidden">
+
+    <h2>
+
+        Response
+
+    </h2>
+
+    <div id="responseContent">
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,633 @@
+/* ======================================================
+   ANIMUS - Animal Intelligence System
+   Theme : Nature / Glassmorphism
+====================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:linear-gradient(135deg,#d8f3dc,#b7e4c7,#95d5b2);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    position:relative;
+
+}
+
+/* ===========================
+   Background Circles
+=========================== */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-1;
+
+    overflow:hidden;
+
+}
+
+.circle{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    opacity:.25;
+
+    filter:blur(8px);
+
+}
+
+.circle1{
+
+    width:320px;
+
+    height:320px;
+
+    background:#40916c;
+
+    top:-90px;
+
+    left:-70px;
+
+}
+
+.circle2{
+
+    width:240px;
+
+    height:240px;
+
+    background:#52b788;
+
+    right:70px;
+
+    top:90px;
+
+}
+
+.circle3{
+
+    width:420px;
+
+    height:420px;
+
+    background:#95d5b2;
+
+    bottom:-160px;
+
+    left:40%;
+
+}
+
+/* ===========================
+   Layout
+=========================== */
+
+.container{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:60px 20px;
+
+}
+
+.hero-card{
+
+    width:min(850px,95%);
+
+    background:rgba(255,255,255,.78);
+
+    backdrop-filter:blur(16px);
+
+    border-radius:24px;
+
+    padding:45px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.18);
+
+    animation:fadeUp .7s ease;
+
+}
+
+.logo{
+
+    font-size:70px;
+
+    text-align:center;
+
+    margin-bottom:10px;
+
+}
+
+h1{
+
+    text-align:center;
+
+    color:#1b4332;
+
+    font-size:42px;
+
+}
+
+h2{
+
+    text-align:center;
+
+    color:#2d6a4f;
+
+    margin-top:8px;
+
+    font-weight:500;
+
+}
+
+.tagline{
+
+    text-align:center;
+
+    margin-top:22px;
+
+    color:#555;
+
+    line-height:1.7;
+
+    font-size:17px;
+
+}
+
+/* ===========================
+   Form
+=========================== */
+
+form{
+
+    margin-top:35px;
+
+}
+
+.form-group{
+
+    margin-bottom:25px;
+
+}
+
+label{
+
+    display:block;
+
+    margin-bottom:10px;
+
+    font-weight:600;
+
+    color:#1b4332;
+
+}
+
+input,
+textarea{
+
+    width:100%;
+
+    border:none;
+
+    outline:none;
+
+    padding:16px 18px;
+
+    border-radius:14px;
+
+    background:#f6fff8;
+
+    border:2px solid transparent;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+input:focus,
+textarea:focus{
+
+    border-color:#40916c;
+
+    background:white;
+
+    box-shadow:0 0 0 5px rgba(64,145,108,.15);
+
+}
+
+textarea{
+
+    resize:vertical;
+
+    min-height:150px;
+
+}
+
+/* ===========================
+   Button
+=========================== */
+
+button{
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#2d6a4f,#40916c);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+
+}
+
+button:active{
+
+    transform:scale(.98);
+
+}
+
+/* ===========================
+   Hidden Utility
+=========================== */
+
+.hidden{
+
+    display:none;
+
+}
+
+/* ===========================
+   Animation
+=========================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ======================================================
+   Loading Card
+====================================================== */
+
+.loading-card{
+
+    width:min(850px,95%);
+
+    margin:30px auto;
+
+    background:rgba(255,255,255,.82);
+
+    backdrop-filter:blur(16px);
+
+    border-radius:22px;
+
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.18);
+
+    animation:fadeUp .5s ease;
+
+}
+
+.loader{
+
+    width:70px;
+
+    height:70px;
+
+    margin:0 auto 25px;
+
+    border:7px solid #d8f3dc;
+
+    border-top:7px solid #2d6a4f;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+}
+
+.loading-card h3{
+
+    color:#1b4332;
+
+    margin-bottom:10px;
+
+}
+
+.loading-card p{
+
+    color:#666;
+
+    line-height:1.6;
+
+}
+
+/* ======================================================
+   Response Card
+====================================================== */
+
+.response-card{
+
+    width:min(850px,95%);
+
+    margin:35px auto 70px;
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:40px;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.18);
+
+    animation:fadeUp .5s ease;
+
+}
+
+.response-card h2{
+
+    text-align:left;
+
+    margin-bottom:25px;
+
+    color:#1b4332;
+
+}
+
+#responseContent{
+
+    line-height:1.9;
+
+    color:#333;
+
+    font-size:16px;
+
+}
+
+#responseContent h1{
+
+    text-align:left;
+
+    margin:25px 0 15px;
+
+    font-size:32px;
+
+}
+
+#responseContent h2{
+
+    text-align:left;
+
+    margin:22px 0 12px;
+
+    font-size:25px;
+
+}
+
+#responseContent h3{
+
+    margin:20px 0 10px;
+
+}
+
+#responseContent p{
+
+    margin-bottom:15px;
+
+}
+
+#responseContent ul{
+
+    margin:15px 0 20px 25px;
+
+}
+
+#responseContent li{
+
+    margin-bottom:8px;
+
+}
+
+#responseContent code{
+
+    background:#edf7ed;
+
+    padding:2px 6px;
+
+    border-radius:6px;
+
+}
+
+#responseContent pre{
+
+    background:#f4f4f4;
+
+    padding:16px;
+
+    overflow:auto;
+
+    border-radius:10px;
+
+    margin:15px 0;
+
+}
+
+/* ======================================================
+   Footer Style
+====================================================== */
+
+footer{
+
+    text-align:center;
+
+    color:#666;
+
+    padding:30px;
+
+}
+
+/* ======================================================
+   Scrollbar
+====================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#52b788;
+
+    border-radius:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#edf7ed;
+
+}
+
+/* ======================================================
+   Responsive
+====================================================== */
+
+@media(max-width:900px){
+
+    .hero-card{
+
+        padding:35px;
+
+    }
+
+    h1{
+
+        font-size:34px;
+
+    }
+
+}
+
+@media(max-width:700px){
+
+    .hero-card{
+
+        padding:28px;
+
+    }
+
+    h1{
+
+        font-size:28px;
+
+    }
+
+    h2{
+
+        font-size:20px;
+
+    }
+
+    .tagline{
+
+        font-size:15px;
+
+    }
+
+    input,
+    textarea{
+
+        font-size:15px;
+
+    }
+
+    button{
+
+        font-size:17px;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .hero-card{
+
+        padding:22px;
+
+    }
+
+    .logo{
+
+        font-size:55px;
+
+    }
+
+    h1{
+
+        font-size:24px;
+
+    }
+
+}
+
+/* ======================================================
+   Keyframes
+====================================================== */
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
