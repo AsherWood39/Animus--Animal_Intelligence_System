@@ -1,6 +1,5 @@
 import os
 import re
-import os
 from dotenv import load_dotenv
 from bs4 import BeautifulSoup
 import gradio as gr
