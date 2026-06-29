@@ -1,38 +1,33 @@
-import re
 import os
+import re
+
 import requests
-
-from dotenv import load_dotenv
 from bs4 import BeautifulSoup
-
-from langchain_core.documents import Document
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.vectorstores import FAISS
+from dotenv import load_dotenv
 from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_groq import ChatGroq
+from langchain_community.vectorstores import FAISS
+from langchain_core.documents import Document
 from langchain_core.prompts import ChatPromptTemplate
+from langchain_groq import ChatGroq
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-# Load environment variables
 load_dotenv()
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
 
-if not GROQ_API_KEY:
-    raise ValueError("Please set the GROQ_API_KEY in the .env file.")
 
-# Initialize AI components once
-embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+def _get_runtime_components():
+    if not GROQ_API_KEY:
+        return None, None, None, "GROQ_API_KEY is not set. Add it to your .env file to enable AI responses."
 
-text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=600,
-    chunk_overlap=100
-)
-
-llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
-    temperature=0.1,
-    api_key=GROQ_API_KEY
-)
+    embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+    text_splitter = RecursiveCharacterTextSplitter(chunk_size=600, chunk_overlap=100)
+    llm = ChatGroq(
+        model="llama-3.3-70b-versatile",
+        temperature=0.1,
+        api_key=GROQ_API_KEY,
+    )
+    return embeddings, text_splitter, llm, None
 
 
 def fetch_adw_data(common_name):
@@ -49,12 +44,9 @@ def fetch_adw_data(common_name):
     try:
         response = requests.get(
             search_url,
-            params={
-                "q": common_name,
-                "feature": "INFORMATION"
-            },
+            params={"q": common_name, "feature": "INFORMATION"},
             headers=headers,
-            timeout=10
+            timeout=10,
         )
 
         if response.status_code != 200:
@@ -76,86 +68,49 @@ def fetch_adw_data(common_name):
         if account_link.startswith("/"):
             account_link = f"https://animaldiversity.org{account_link}"
 
-        profile_response = requests.get(
-            account_link,
-            headers=headers,
-            timeout=10
-        )
-
-        profile_soup = BeautifulSoup(
-            profile_response.text,
-            "html.parser"
-        )
-
-        content_div = (
-            profile_soup.find("div", id="content")
-            or profile_soup.find("body")
-        )
-
+        profile_response = requests.get(account_link, headers=headers, timeout=10)
+        profile_soup = BeautifulSoup(profile_response.text, "html.parser")
+        content_div = profile_soup.find("div", id="content") or profile_soup.find("body")
         raw_text = content_div.get_text(separator="\n")
 
         scientific_name = (
-            account_link
-            .split("/accounts/")[-1]
+            account_link.split("/accounts/")[-1]
             .replace("/", "")
             .replace("_", " ")
         )
 
         return raw_text, scientific_name
 
-    except Exception as e:
-        return None, f"An operational error occurred during network lookup: {str(e)}"
+    except Exception as exc:
+        return None, f"An operational error occurred during network lookup: {exc}"
 
 
 def animal_expert_rag(animal_query, specific_question):
-
     try:
-
         if not animal_query.strip() or not specific_question.strip():
-            return {
-                "success": False,
-                "message": "Please fill out both input fields."
-            }
+            return {"success": False, "message": "Please fill out both input fields."}
 
-        # Step 1: Live network lookup
+        embeddings, text_splitter, llm, init_error = _get_runtime_components()
+        if init_error:
+            return {"success": False, "message": init_error}
+
         raw_text, info_or_error = fetch_adw_data(animal_query)
-
         if not raw_text:
-            return {
-                "success": False,
-                "message": info_or_error
-            }
+            return {"success": False, "message": info_or_error}
 
         scientific_name = info_or_error
 
-        # Step 2: Chunk document
         doc = Document(
             page_content=raw_text,
-            metadata={
-                "source": "ADW",
-                "species": scientific_name
-            }
+            metadata={"source": "ADW", "species": scientific_name},
         )
-
         chunks = text_splitter.split_documents([doc])
-
         if not chunks:
-            return {
-                "success": False,
-                "message": "Document retrieved but no text chunks could be created."
-            }
+            return {"success": False, "message": "Document retrieved but no text chunks could be created."}
 
-        # Step 3: Create temporary FAISS vector store
-        vector_store = FAISS.from_documents(
-            chunks,
-            embeddings
-        )
+        vector_store = FAISS.from_documents(chunks, embeddings)
+        retriever = vector_store.as_retriever(search_kwargs={"k": 4})
 
-        retriever = vector_store.as_retriever(
-            search_kwargs={"k": 4}
-        )
-
-        # Step 4: Prompt
         system_prompt = (
             f"You are an expert zoological assistant analyzing data for the species: {scientific_name}.\n"
             "Answer the user's question accurately using ONLY the provided context extracted live from Animal Diversity Web. "
@@ -165,36 +120,21 @@ def animal_expert_rag(animal_query, specific_question):
 
         prompt = ChatPromptTemplate.from_messages([
             ("system", system_prompt),
-            ("human", "{input}")
+            ("human", "{input}"),
         ])
 
-        # Step 5: Retrieve relevant chunks
-        retrieved_docs = retriever.get_relevant_documents(
-            specific_question
-        )
+        retrieved_docs = retriever.get_relevant_documents(specific_question)
+        formatted_context = "\n\n".join(doc.page_content for doc in retrieved_docs)
 
-        formatted_context = "\n\n".join(
-            doc.page_content
-            for doc in retrieved_docs
-        )
-
-        chain_input = {
-            "context": formatted_context,
-            "input": specific_question
-        }
-
+        chain_input = {"context": formatted_context, "input": specific_question}
         response = (prompt | llm).invoke(chain_input)
 
         return {
             "success": True,
             "animal": animal_query,
             "scientific_name": scientific_name,
-            "answer": response.content
+            "answer": response.content,
         }
 
     except Exception as runtime_error:
-
-        return {
-            "success": False,
-            "message": str(runtime_error)
-        }
+        return {"success": False, "message": str(runtime_error)}
