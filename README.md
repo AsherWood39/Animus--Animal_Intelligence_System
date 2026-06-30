@@ -188,14 +188,6 @@ docker run -d -p 5000:5000 --env BACKEND_URL="http://host.docker.internal:8000" 
 <img width="1907" height="1077" alt="Screenshot 2026-06-30 083719" src="https://github.com/user-attachments/assets/70789508-ecae-4570-b822-d8562b4566f1" />
 <img width="1905" height="1078" alt="Screenshot 2026-06-30 083730" src="https://github.com/user-attachments/assets/7957358d-d4ab-487e-b700-c650d6d6564c" />
 
-### 1. Main Dashboard / Chat Interface
-<!-- ![Animus Chat Page](path/to/screenshot1.png) -->
-*(Insert main interface screenshot)*
-
-### 2. Sample RAG Output / Analysis
-<!-- ![Animus Response Sample](path/to/screenshot2.png) -->
-*(Insert response/answer screenshot)*
-
 ---
 
 ## 📚 External Resources
