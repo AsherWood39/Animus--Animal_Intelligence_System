@@ -2,7 +2,6 @@ import os
 import re
 from dotenv import load_dotenv
 from bs4 import BeautifulSoup
-import gradio as gr
 import requests
 
 from langchain_core.documents import Document
