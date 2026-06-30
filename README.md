@@ -3,6 +3,8 @@
 ### Animal Intelligence System
 *A domain-specific RAG-based AI system that acts as an ethologist using curated behavioral data to generate structured response.*
 
+Try Out : *https://animus-frontend-539518047900.us-central1.run.app*
+
 ---
 
 ## 👥 Contributors
